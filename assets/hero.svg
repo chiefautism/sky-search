@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-label="sky-search editorial header">
+  <defs>
+    <pattern id="fine-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f0ede6" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm Claudestronomy / Skydex editorial paper canvas -->
+  <rect width="960" height="264" rx="10" fill="#faf9f5"/>
+  <rect width="960" height="264" rx="10" fill="url(#fine-grid)"/>
+  <rect x="0.5" y="0.5" width="959" height="263" rx="10" fill="none" stroke="#e2ddd3" stroke-width="1"/>
+
+  <!-- Top kicker -->
+  <text x="40" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="600" fill="#9a6b26" letter-spacing="0.06em">open archival astronomy</text>
+  <text x="920" y="38" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="11.5" fill="#78716c">built for skydex and claudestronomy</text>
+  <line x1="40" y1="50" x2="920" y2="50" stroke="#e5e1d8" stroke-width="1"/>
+
+  <!-- Left editorial title & description -->
+  <text x="40" y="114" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="48" font-weight="400" fill="#141413" letter-spacing="-0.02em">sky-search</text>
+  <text x="40" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="15.5" fill="#57534e">open-source python cli and ai agent skill for finding and vetting</text>
+  <text x="40" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="15.5" fill="#57534e">new cosmic objects in public sky archives</text>
+
+  <!-- Clean archive pills (zero monospace, zero middle dots) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500">
+    <rect x="40" y="196" width="76" height="26" rx="5" fill="#ffffff" stroke="#e2ddd3"/>
+    <text x="78" y="213" text-anchor="middle" fill="#292524">gaia dr4</text>
+
+    <rect x="124" y="196" width="96" height="26" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="172" y="213" text-anchor="middle" fill="#1d4ed8">spherex dr1</text>
+
+    <rect x="228" y="196" width="52" height="26" rx="5" fill="#ffffff" stroke="#e2ddd3"/>
+    <text x="254" y="213" text-anchor="middle" fill="#292524">ztf</text>
+
+    <rect x="288" y="196" width="90" height="26" rx="5" fill="#fffaf5" stroke="#fcd34d"/>
+    <text x="333" y="213" text-anchor="middle" fill="#b45309">neowise-r</text>
+
+    <rect x="386" y="196" width="70" height="26" rx="5" fill="#ffffff" stroke="#e2ddd3"/>
+    <text x="421" y="213" text-anchor="middle" fill="#292524">ls dr10</text>
+  </g>
+
+  <!-- Right observatory editorial figure card -->
+  <g transform="translate(572, 66)">
+    <rect x="0" y="0" width="348" height="174" rx="8" fill="#ffffff" stroke="#e2ddd3" stroke-width="1"/>
+    <!-- Subtle coordinate crosshairs -->
+    <line x1="112" y1="16" x2="112" y2="158" stroke="#f0ede6" stroke-width="1"/>
+    <line x1="16" y1="87" x2="208" y2="87" stroke="#f0ede6" stroke-width="1"/>
+
+    <!-- Minimal elliptical astrometric orbit sketch -->
+    <ellipse cx="112" cy="87" rx="52" ry="24" transform="rotate(-18 112 87)" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+    <circle cx="112" cy="87" r="4.5" fill="#18181b"/>
+    <circle cx="156" cy="72" r="4" fill="#d97706"/>
+
+    <!-- Clean crosshair reticle around center -->
+    <g stroke="#1d4ed8" stroke-width="1.1" stroke-opacity="0.65">
+      <line x1="112" y1="62" x2="112" y2="73"/>
+      <line x1="112" y1="101" x2="112" y2="112"/>
+      <line x1="87" y1="87" x2="98" y2="87"/>
+      <line x1="126" y1="87" x2="137" y2="87"/>
+    </g>
+
+    <!-- Right-side mini SPHEREx SED curve -->
+    <g transform="translate(216, 26)">
+      <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#292524">spherex sed</text>
+      <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" fill="#78716c">0.75 to 5.0 μm</text>
+      <line x1="0" y1="108" x2="116" y2="108" stroke="#e5e1d8" stroke-width="1"/>
+      <path d="M 6 52 Q 40 66 64 88 T 112 100" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <polyline points="6,52 26,56 50,86 74,70 94,64 112,42" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="52" r="2.2" fill="#18181b"/>
+      <circle cx="26" cy="56" r="2.2" fill="#18181b"/>
+      <circle cx="50" cy="86" r="2.2" fill="#18181b"/>
+      <circle cx="74" cy="70" r="2.5" fill="#b45309"/>
+      <circle cx="94" cy="64" r="2.5" fill="#b45309"/>
+      <circle cx="112" cy="42" r="2.5" fill="#b45309"/>
+      <text x="0" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" fill="#b45309">2 μm trough to dust rise</text>
+    </g>
+
+    <text x="16" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" fill="#78716c">astrometric wobble and mid-ir excess</text>
+  </g>
+</svg>

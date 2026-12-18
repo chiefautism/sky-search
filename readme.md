@@ -1,4 +1,4 @@
-# sky-search
+![sky-search](./assets/hero.svg)
 
 archival astronomy discovery and vetting toolkit for humans and ai agents. new here? read the [field guide and lore](./guide.md).
 
