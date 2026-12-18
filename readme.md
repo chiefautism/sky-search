@@ -19,6 +19,31 @@ see [`examples/`](./examples/) for copy-paste reproduction commands for both dis
 
 ---
 
+## what to hunt: SSS → F tier list (2026 public archives)
+
+ranked by **real scientific upside × actual discoverability on a laptop + AI agent** in current public releases (Gaia DR4, SPHEREx DR1, Euclid DR1, Roman WFI, Rubin, TESS, ZTF, WISE/NEOWISE):
+
+| tier | target class | best archives | why it's here | main false-positive trap |
+|---|---|---|---|---|
+| **SSS** | dormant black holes & neutron stars (`M2 > 1.4 M_sun` dark companions) | Gaia DR4 (`nss_two_body_orbit`), ZTF, TESS, LS DR10 | brand-new 5.5-yr Gaia DR4 astrometry; instant high-impact follow-up | Gaia scan-law period aliases (`91d/182d/365d`) & unresolved triple stars |
+| **SSS** | distant TNOs, dwarf planets & interstellar visitors | Rubin, DECam, Roman WFI, Pan-STARRS | GPU shift-and-stack (`KBMOD` / `THOR`) still finds world-class solar system bodies | cosmic rays, diffraction spikes, stationary starlight residuals |
+| **SS** | extreme dusty white dwarfs (planetary debris disks) | Gaia DR4 × AllWISE × NEOWISE-R × SPHEREx DR1 | clean photosphere makes residual regression lethal; SPHEREx DR1 breaks optical/IR degeneracy | optically dark Type-2 AGN / DOGs aligned within `<0.3"` |
+| **SS** | deep-obscuration white dwarf dippers & disintegrating planetesimals | ZTF, TESS, Roman WFI | rare, dramatic multi-week dimmings with huge astrophysical payoff | bad-frame dropouts, cloud/moon masks, saturation artifacts |
+| **SS** | ultra-cold Y dwarfs & free-floating planet candidates | CatWISE2020, unWISE, Euclid DR1, Roman WFI | hidden in infrared proper motion (`WiseView` flipbooks) where optical surveys are blind | cosmic-ray / latent WISE ghosts & fake catalog `pm` |
+| **S** | long-period / single-transit exoplanets & ETV systems | TESS FFI, Kepler/K2, ZTF | automated pipelines focus on ≥3 transits; vetted single transits win real DDT telescope time | nearby eclipsing binaries (NEBs) inside the 21" TESS pixel |
+| **S** | hypervelocity stars & ejected runaway white dwarfs | Gaia DR4, ZTF, Pan-STARRS | Gaia DR4 doubles proper-motion precision for faint stars (`G = 17–20`) | corrupted astrometry / high `RUWE` blends mimicking huge `v_tan` |
+| **S** | strong gravitational lenses & dual lensed quasars | Euclid DR1, Legacy Survey DR10, Roman WFI | fresh sub-arcsecond space imaging + multimodal embeddings (`AION` / `AstroCLIP`) | blue star-forming ring galaxies & chance star-galaxy alignments |
+| **A** | old-star warm extreme debris disks (or vetted mid-IR anomalies) | AllWISE × Gaia DR4 × NEOWISE-R × TESS | giant planetary collisions around Gyr-old stars are ultra-rare and testable in 10-yr IR | background starburst galaxies (`FIRST`/`VLASS` radio + W3/W4 centroid offset) |
+| **A** | nearby L/T brown dwarfs & wide substellar binaries | CatWISE2020, unTimely, Gaia DR4, SPHEREx DR1 | high hit rate via multi-catalog fusion (`fkiwy` style) | M-dwarf reddened blends in low galactic latitude |
+| **A** | missed transients, microlensing & peculiar variables | ZTF, TESS, Rubin (`SNAD` / `coniferest`) | active anomaly detection surfaces oddballs missed by broker classifiers | difference-imaging dipoles, asteroid crossings, satellite glints |
+| **B** | hierarchical triples/quadruples, heartbeat binaries, AM CVn / polars | Gaia DR4, TESS, ZTF, eROSITA | rich astrophysics and clean multi-archive signatures | blended background eclipsers & orbital harmonics |
+| **B** | calibrated null results & exclusion maps | any survey + Gate 4 injection-recovery | saves the community from repeating dead ends; first-class publishable science on skydex | claiming a null without measuring completeness across parameters |
+| **C** | routine short-period eclipsing binaries & standard pulsators | TESS, ZTF, Roman WFI | easy to find, mostly cataloged unless in a brand-new deep field (e.g. Roman LMC) | already in VSX / OGLE / Gaia DR4 variability tables |
+| **D** | unlinked single-night main-belt asteroids | ZTF, DECam, Pan-STARRS | high volume, low standalone value without multi-night orbit linking (`MPC` check) | known numbered asteroids missed due to bad epoch propagation |
+| **F** | "missing optical counterpart" bright-star ghosts & unvetted 1-metric outliers | naive single-catalog SQL cuts | the graveyard of AI astronomy — looks dramatic in numbers, dies in 5 seconds on a cutout | saturated stars, unpropagated Gaia×WISE blends, diffraction spikes, p-hacking |
+
+---
+
 ## why most AI-assisted astronomy fails
 
 AI agents are great at finding "exciting" outliers — and terrible at resisting confirmation bias. almost every naive AI sky search gets fooled by:
