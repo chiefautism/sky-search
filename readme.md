@@ -1,8 +1,8 @@
-![sky-search](./assets/hero.svg)
+# sky-search
 
 archival astronomy discovery and vetting toolkit for humans and ai agents. new here? read the [field guide and lore](./guide.md).
 
-![sky-search 7-gate pipeline](./assets/pipeline.svg)
+![how sky-search works](./assets/pipeline.svg)
 
 `sky-search` is a `numpy`-only python cli, a 7-gate vetting protocol, and a drop-in ai agent skill built on free public sky archives.
 
