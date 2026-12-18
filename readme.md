@@ -1,6 +1,6 @@
 # sky-search
 
-archival astronomy discovery and vetting toolkit for humans and ai agents.
+archival astronomy discovery and vetting toolkit for humans and ai agents. new to this? read the [field guide and lore](./guide.md).
 
 ![sky-search 7-gate pipeline](./assets/pipeline.svg)
 
