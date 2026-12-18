@@ -78,7 +78,7 @@
   <text x="52" y="44" class="sans kicker">archival astronomy pipeline</text>
   <text x="52" y="75" class="serif h1">sky-search</text>
   <text x="192" y="74" class="sans sub">from raw public archives to adversarially vetted candidates</text>
-  <text x="1108" y="74" text-anchor="end" class="sans cap">gaia dr4 · spherex dr1 · allwise · neowise-r · ztf · ls dr10</text>
+  <text x="1108" y="74" text-anchor="end" class="sans cap">gaia dr4, spherex dr1, allwise, neowise-r, ztf, ls dr10</text>
   <line x1="52" y1="94" x2="1108" y2="94" stroke="#e5e1d8" stroke-width="1" />
 
   <!-- REAL OBSERVABLES STRIP -->
@@ -90,7 +90,7 @@
     <circle cx="0" cy="0" r="34.5" fill="none" stroke="#d6d1c6" stroke-width="1.4" />
     <path class="reticle" d="M -9 0 H -4 M 4 0 H 9 M 0 -9 V -4 M 0 4 V 9" />
     <text x="48" y="-11" class="sans cap-hi">ls dr10 optical</text>
-    <text x="48" y="5" class="sans cap">wdj044018 · 8,073 k</text>
+    <text x="48" y="5" class="sans cap">wdj044018, 8,073 k</text>
     <text x="48" y="21" class="sans cap" fill="#1d4ed8">z-g shift 0.047"</text>
   </g>
 
@@ -111,13 +111,13 @@
     <path class="reticle" d="M -9 0 H -4 M 4 0 H 9 M 0 -9 V -4 M 0 4 V 9" />
     <text x="48" y="-11" class="sans cap-hi">gaia dr4 orbit</text>
     <text x="48" y="5" class="sans cap">1.86 m_sun dark</text>
-    <text x="48" y="21" class="sans cap" fill="#15803d">tuwe 0.925 · 801 obs</text>
+    <text x="48" y="21" class="sans cap" fill="#15803d">tuwe 0.925, 801 obs</text>
   </g>
 
   <!-- Mini SPHEREx DR1 SED plot on white card -->
   <g transform="translate(866, 130)">
     <rect width="242" height="80" rx="9" fill="#ffffff" stroke="#e5e1d8" stroke-width="1.1" />
-    <text x="12" y="18" class="sans cap-hi">spherex dr1 · 0.75-5.0 μm</text>
+    <text x="12" y="18" class="sans cap-hi">spherex dr1 (0.75-5.0 μm)</text>
     <line x1="14" y1="64" x2="228" y2="64" stroke="#ebe7df" stroke-width="1" />
     <path class="sed-wd" d="M 22 30 Q 82 42 132 55 T 222 61" />
     <path class="sed-line" d="M 22 30 L 66 36 L 112 54 L 154 45 L 190 41 L 222 25" />
@@ -162,7 +162,7 @@
     <rect class="panel" width="232" height="100" />
     <text x="18" y="28" class="sans gate-n">gate 02</text>
     <text x="18" y="54" class="sans gate-t">archive hygiene</text>
-    <text x="18" y="76" class="sans gate-s">bitmasks · epoch propagation</text>
+    <text x="18" y="76" class="sans gate-s">bitmasks and epoch propagation</text>
   </g>
 
   <!-- Gate 03 -->
@@ -186,13 +186,13 @@
     <rect class="panel" width="232" height="100" />
     <text x="18" y="28" class="sans gate-n">gate 05</text>
     <text x="18" y="54" class="sans gate-t">scan &amp; pixel vetting</text>
-    <text x="18" y="76" class="sans gate-s">residuals · centroids · spherex</text>
+    <text x="18" y="76" class="sans gate-s">residuals, centroids, spherex</text>
   </g>
 
   <!-- Gate 06 -->
   <g transform="translate(316, 412)">
     <rect class="panel-skeptic" width="232" height="100" />
-    <text x="18" y="28" class="sans gate-n" fill="#b45309">gate 06 · adversarial</text>
+    <text x="18" y="28" class="sans gate-n" fill="#b45309">gate 06 (adversarial)</text>
     <text x="18" y="54" class="sans gate-t">fresh-agent skeptic</text>
     <text x="18" y="76" class="sans gate-s">zero-context kill test &amp; trials</text>
   </g>
@@ -200,16 +200,15 @@
   <!-- Gate 07 -->
   <g transform="translate(580, 412)">
     <rect class="panel-out" width="232" height="100" />
-    <text x="18" y="28" class="sans gate-n" fill="#15803d">gate 07 · reproducible</text>
+    <text x="18" y="28" class="sans gate-n" fill="#15803d">gate 07 (reproducible)</text>
     <text x="18" y="54" class="sans gate-t">skydex bundle</text>
-    <text x="18" y="76" class="sans gate-s">bundle.json · honest caveats</text>
+    <text x="18" y="76" class="sans gate-s">bundle.json and honest caveats</text>
   </g>
 
   <!-- Output Badge -->
   <g transform="translate(862, 434)">
     <rect width="214" height="56" rx="28" fill="#f4fbf7" stroke="#15803d" stroke-width="1.25" />
-    <circle cx="30" cy="28" r="4.5" class="pulse" />
-    <text x="48" y="25" class="sans" font-size="12.5" font-weight="600" fill="#15803d">verified candidate</text>
-    <text x="48" y="41" class="sans" font-size="11" fill="#6b6860">or calibrated null result</text>
+    <text x="107" y="25" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#15803d">verified candidate</text>
+    <text x="107" y="41" text-anchor="middle" class="sans" font-size="11" fill="#6b6860">or calibrated null result</text>
   </g>
 </svg>
