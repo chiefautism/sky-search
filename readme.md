@@ -31,10 +31,10 @@ archival astronomy discovery and vetting toolkit for humans and ai agents. new h
 | **a** | <img src="./assets/tiers/bd.webp" width="48" height="48" /> | nearby l/t brown dwarfs | catwise, gaia dr4 | reddened m-dwarf blends |
 | **a** | <img src="./assets/tiers/transient.webp" width="48" height="48" /> | missed transients and microlensing | ztf, rubin | subtraction dipoles and asteroids |
 | **b** | <img src="./assets/tiers/triple.webp" width="48" height="48" /> | hierarchical multiples and am cvn | gaia dr4, tess, ztf | blended eclipsers |
-| **b** | | calibrated null results | any archive | claiming a null without completeness curves |
+| **b** | <img src="./assets/tiers/null.webp" width="48" height="48" /> | calibrated null results | any archive | claiming a null without completeness curves |
 | **c** | <img src="./assets/tiers/eb.webp" width="48" height="48" /> | routine short-period eclipsers | tess, ztf | already cataloged in vsx or gaia |
-| **d** | | unlinked single-night asteroids | ztf, decam | known mpc asteroids |
-| **f** | | bright-star ghosts and unvetted outliers | naive sql cuts | saturated stars, unpropagated blends, p-hacking |
+| **d** | <img src="./assets/tiers/asteroid.webp" width="48" height="48" /> | unlinked single-night asteroids | ztf, decam | known mpc asteroids |
+| **f** | <img src="./assets/tiers/ghost.webp" width="48" height="48" /> | bright-star ghosts and unvetted outliers | naive sql cuts | saturated stars, unpropagated blends, p-hacking |
 
 ## quickstart
 
