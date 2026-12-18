@@ -16,25 +16,25 @@ archival astronomy discovery and vetting toolkit for humans and ai agents. new h
 
 ## target tier list
 
-| tier | target | main archive | main trap |
-|---|---|---|---|
-| **legendary** | dyson swarms | gaia dr4, allwise, spherex | `<1"` background hot dogs and starbursts in wise beam |
-| **sss** | dormant black holes and neutron stars | gaia dr4 | scan-law period aliases and inner triple stars |
-| **sss** | distant tnos and dwarf planets | rubin, decam, roman | cosmic rays, diffraction spikes, starlight residuals |
-| **ss** | extreme dusty white dwarfs | gaia dr4, allwise, spherex | optically dark type-2 agn within `<0.3"` |
-| **ss** | white dwarf dippers | ztf, tess, roman | bad frames, cloud masks, saturation |
-| **ss** | ultra-cold y dwarfs and rogue planets | catwise, unwise, euclid | wise ghosts and fake proper motion |
-| **s** | single-transit exoplanets | tess, ztf | nearby eclipsing binaries in 21" tess pixels |
-| **s** | hypervelocity stars | gaia dr4 | high `ruwe` blends faking large velocities |
-| **s** | strong gravitational lenses | euclid dr1, ls dr10 | star-forming ring galaxies |
-| **a** | old-star extreme debris disks | allwise, neowise-r | background starburst galaxies |
-| **a** | nearby l/t brown dwarfs | catwise, gaia dr4 | reddened m-dwarf blends |
-| **a** | missed transients and microlensing | ztf, rubin | subtraction dipoles and asteroids |
-| **b** | hierarchical multiples and am cvn | gaia dr4, tess, ztf | blended eclipsers |
-| **b** | calibrated null results | any archive | claiming a null without completeness curves |
-| **c** | routine short-period eclipsers | tess, ztf | already cataloged in vsx or gaia |
-| **d** | unlinked single-night asteroids | ztf, decam | known mpc asteroids |
-| **f** | bright-star ghosts and unvetted outliers | naive sql cuts | saturated stars, unpropagated blends, p-hacking |
+| tier | example | target | main archive | main trap |
+|---|---|---|---|---|
+| **legendary** | <img src="./assets/tiers/dyson.jpg" width="48" height="48" /> | dyson swarms | gaia dr4, allwise, spherex | `<1"` background hot dogs and starbursts in wise beam |
+| **sss** | <img src="./assets/tiers/ns.jpg" width="48" height="48" /> | dormant black holes and neutron stars | gaia dr4 | scan-law period aliases and inner triple stars |
+| **sss** | <img src="./assets/tiers/tno.webp" width="48" height="48" /> | distant tnos and dwarf planets | rubin, decam, roman | cosmic rays, diffraction spikes, starlight residuals |
+| **ss** | <img src="./assets/tiers/dusty_wd.jpg" width="48" height="48" /> | extreme dusty white dwarfs | gaia dr4, allwise, spherex | optically dark type-2 agn within `<0.3"` |
+| **ss** | <img src="./assets/tiers/dipper.webp" width="48" height="48" /> | white dwarf dippers | ztf, tess, roman | bad frames, cloud masks, saturation |
+| **ss** | <img src="./assets/tiers/ydwarf.webp" width="48" height="48" /> | ultra-cold y dwarfs and rogue planets | catwise, unwise, euclid | wise ghosts and fake proper motion |
+| **s** | <img src="./assets/tiers/transit.webp" width="48" height="48" /> | single-transit exoplanets | tess, ztf | nearby eclipsing binaries in 21" tess pixels |
+| **s** | <img src="./assets/tiers/hvs.webp" width="48" height="48" /> | hypervelocity stars | gaia dr4 | high `ruwe` blends faking large velocities |
+| **s** | <img src="./assets/tiers/lens.webp" width="48" height="48" /> | strong gravitational lenses | euclid dr1, ls dr10 | star-forming ring galaxies |
+| **a** | <img src="./assets/tiers/debris.jpg" width="48" height="48" /> | old-star extreme debris disks | allwise, neowise-r | background starburst galaxies |
+| **a** | <img src="./assets/tiers/bd.webp" width="48" height="48" /> | nearby l/t brown dwarfs | catwise, gaia dr4 | reddened m-dwarf blends |
+| **a** | <img src="./assets/tiers/transient.webp" width="48" height="48" /> | missed transients and microlensing | ztf, rubin | subtraction dipoles and asteroids |
+| **b** | <img src="./assets/tiers/triple.webp" width="48" height="48" /> | hierarchical multiples and am cvn | gaia dr4, tess, ztf | blended eclipsers |
+| **b** | | calibrated null results | any archive | claiming a null without completeness curves |
+| **c** | <img src="./assets/tiers/eb.webp" width="48" height="48" /> | routine short-period eclipsers | tess, ztf | already cataloged in vsx or gaia |
+| **d** | | unlinked single-night asteroids | ztf, decam | known mpc asteroids |
+| **f** | | bright-star ghosts and unvetted outliers | naive sql cuts | saturated stars, unpropagated blends, p-hacking |
 
 ## quickstart
 
