@@ -12,17 +12,70 @@ import numpy as np
 
 from .archives import IRSA_TAP_SYNC, USER_AGENT, tap_sync_csv
 
+# (band, nominal center um, nominal range, approximate 5-px cross enclosed-energy fraction)
 SPHEREX_BANDS = [
-    ("D1", 0.93, "0.75-1.12"),
-    ("D2", 1.37, "1.10-1.65"),
-    ("D3", 2.03, "1.63-2.43"),
-    ("D4", 3.12, "2.40-3.85"),
-    ("D5", 4.12, "3.81-4.43"),
-    ("D6", 4.71, "4.41-5.01"),
+    ("D1", 0.93, "0.75-1.12", 0.72),
+    ("D2", 1.37, "1.10-1.65", 0.72),
+    ("D3", 2.03, "1.63-2.43", 0.71),
+    ("D4", 3.12, "2.40-3.85", 0.70),
+    ("D5", 4.12, "3.81-4.43", 0.69),
+    ("D6", 4.71, "4.41-5.01", 0.68),
 ]
 
 
-def parse_spherex_cutout_bytes(raw: bytes, ap_radius_px: float = 1.25) -> dict[str, Any] | None:
+def _interp_wave_um(
+    hdus: dict[str, tuple[dict[str, str], bytes]],
+    kv_img: dict[str, str],
+    cx: float,
+    cy: float,
+    em_min_um: float | None = None,
+    em_max_um: float | None = None,
+) -> float | None:
+    """Interpolate exact pixel wavelength (um) from WCS-WAVE HDU with [em_min, em_max] axis guard."""
+    if "WCS-WAVE" not in hdus or "CRPIX1A" not in kv_img or "CRPIX2A" not in kv_img:
+        return None
+    x_det = (cx + 1.0 - float(kv_img["CRPIX1A"])) * float(kv_img.get("CDELT1A", 1.0)) + float(
+        kv_img.get("CRVAL1A", 0.0)
+    )
+    y_det = (cy + 1.0 - float(kv_img["CRPIX2A"])) * float(kv_img.get("CDELT2A", 1.0)) + float(
+        kv_img.get("CRVAL2A", 0.0)
+    )
+    _, b_wav = hdus["WCS-WAVE"]
+    if len(b_wav) < 72 + 162 * 4:
+        return None
+    gx = np.frombuffer(b_wav[0:36], dtype=">i4").astype(np.float64)
+    gy = np.frombuffer(b_wav[36:72], dtype=">i4").astype(np.float64)
+    vals = np.frombuffer(b_wav[72 : 72 + 162 * 4], dtype=">f4").reshape(9, 9, 2)
+    ix = int(np.clip(np.searchsorted(gx, x_det) - 1, 0, 7))
+    iy = int(np.clip(np.searchsorted(gy, y_det) - 1, 0, 7))
+    tx = float(np.clip((x_det - gx[ix]) / max(gx[ix + 1] - gx[ix], 1e-9), 0.0, 1.0))
+    ty = float(np.clip((y_det - gy[iy]) / max(gy[iy + 1] - gy[iy], 1e-9), 0.0, 1.0))
+
+    cands = []
+    for ch in (0, 1):
+        v = float(
+            (1 - tx) * (1 - ty) * vals[iy, ix, ch]
+            + tx * (1 - ty) * vals[iy, ix + 1, ch]
+            + (1 - tx) * ty * vals[iy + 1, ix, ch]
+            + tx * ty * vals[iy + 1, ix + 1, ch]
+        )
+        cands.append(v)
+
+    # Pick whichever channel lies inside [em_min_um, em_max_um] (guards against wave/dwave swap)
+    if em_min_um is not None and em_max_um is not None:
+        for v in cands:
+            if (em_min_um - 0.15) <= v <= (em_max_um + 0.15):
+                return round(v, 4)
+        return round(0.5 * (em_min_um + em_max_um), 4)
+    return round(max(cands), 4)
+
+
+def parse_spherex_cutout_bytes(
+    raw: bytes,
+    ap_radius_px: float = 1.25,
+    em_min_um: float | None = None,
+    em_max_um: float | None = None,
+) -> dict[str, Any] | None:
     """Parse a SPHEREx Level-2 MEF FITS cutout in RAM (no astropy required) and extract flux in mJy."""
     pos = 0
     hdus: dict[str, tuple[dict[str, str], bytes]] = {}
@@ -73,6 +126,8 @@ def parse_spherex_cutout_bytes(raw: bytes, ap_radius_px: float = 1.25) -> dict[s
     pix_sr = abs(pc11 * pc22 - pc12 * pc21) * (math.pi / 180.0) ** 2
 
     cx, cy = (nx - 1) / 2.0, (ny - 1) / 2.0
+    wave_um = _interp_wave_um(hdus, kv_img, cx, cy, em_min_um=em_min_um, em_max_um=em_max_um)
+
     sub = img - zodi
     yy, xx = np.mgrid[0:ny, 0:nx]
     rr = np.hypot(xx - cx, yy - cy)
@@ -88,6 +143,7 @@ def parse_spherex_cutout_bytes(raw: bytes, ap_radius_px: float = 1.25) -> dict[s
     sky_mad = float(1.4826 * np.median(np.abs(sub[sky_mask] - sky)) * pix_sr * 1e9)
     err_tot = math.hypot(err_mjy, sky_mad * math.sqrt(int(ap_mask.sum())))
     return {
+        "wave_um": wave_um,
         "flux_mjy": round(flux_mjy, 5),
         "err_mjy": round(err_tot, 5),
         "n_ap": int(ap_mask.sum()),
@@ -101,7 +157,7 @@ def extract_spherex_spectrum(
     max_workers: int = 10,
     ap_radius_px: float = 1.25,
 ) -> dict[str, Any]:
-    """Stream SPHEREx DR1/QR3 cutouts in RAM across bands D1-D6 and return 6-band stacked fluxes."""
+    """Stream SPHEREx DR1/QR3 cutouts in RAM across bands D1-D6 and return raw + PSF-corrected fluxes."""
     q = f"""
     SELECT TOP 500 obs_id, em_min, em_max, t_min, access_url
     FROM spherex.obscore
@@ -126,6 +182,8 @@ def extract_spherex_spectrum(
 
     def _fetch_one(row: dict[str, str]) -> dict[str, Any] | None:
         try:
+            em_min = float(row["em_min"]) * 1e6 if row.get("em_min") else None
+            em_max = float(row["em_max"]) * 1e6 if row.get("em_max") else None
             dl_req = urllib.request.Request(row["access_url"], headers={"User-Agent": USER_AGENT})
             dl_txt = urllib.request.urlopen(dl_req, timeout=25).read().decode("utf-8", errors="replace")
             m = re.search(r"<TD>(https://irsa\.ipac\.caltech\.edu/ibe/data/spherex/[^<]+\.fits)</TD>", dl_txt)
@@ -135,7 +193,9 @@ def extract_spherex_spectrum(
             raw = urllib.request.urlopen(
                 urllib.request.Request(cut_url, headers={"User-Agent": USER_AGENT}), timeout=35
             ).read()
-            res = parse_spherex_cutout_bytes(raw, ap_radius_px=ap_radius_px)
+            res = parse_spherex_cutout_bytes(
+                raw, ap_radius_px=ap_radius_px, em_min_um=em_min, em_max_um=em_max
+            )
             if res:
                 res["obs_id"] = row["obs_id"]
                 res["band"] = row["_band"]
@@ -150,7 +210,7 @@ def extract_spherex_spectrum(
                 points.append(res)
 
     bands_summary: list[dict[str, Any]] = []
-    for b, lam_c, rng in SPHEREX_BANDS:
+    for b, lam_c, rng, ee_frac in SPHEREX_BANDS:
         sub = [p for p in points if p["band"] == b]
         if not sub:
             continue
@@ -161,6 +221,7 @@ def extract_spherex_spectrum(
         e_w = float(1.0 / math.sqrt(np.sum(w)))
         sem = float(np.std(fs, ddof=1) / math.sqrt(len(fs))) if len(fs) > 1 else e_w
         e_use = max(e_w, sem)
+        ap_corr = 1.0 / ee_frac if ap_radius_px <= 1.35 else 1.0
         bands_summary.append(
             {
                 "band": b,
@@ -168,7 +229,9 @@ def extract_spherex_spectrum(
                 "center_um": lam_c,
                 "n_frames": len(sub),
                 "raw_flux_mjy": round(f_w, 4),
-                "err_mjy": round(e_use, 4),
+                "ap_corr_flux_mjy": round(f_w * ap_corr, 4),
+                "err_mjy": round(e_use * ap_corr, 4),
+                "ap_corr_factor": round(ap_corr, 3),
                 "snr": round(f_w / max(e_use, 1e-9), 2),
             }
         )

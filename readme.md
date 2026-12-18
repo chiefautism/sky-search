@@ -56,7 +56,10 @@ pip install -e .
 ```
 
 ```bash
-# multi-archive check (gaia dr4, allwise, simbad, vsx, first, milliquas, erosita, ztf, spherex)
+# full end-to-end discovery scan (gate 2-5 + gate 3/4 + trials-factor)
+sky-search scan --preset dusty-wds --dmax 125 --out runs/wd_scan
+
+# multi-archive check (gaia dr4, allwise, catwise2020, simbad, vsx, first, nvss, milliquas, erosita, ztf, spherex)
 sky-search check 70.0761734 -7.7492523
 
 # ls dr10 + unwise cutouts and g-vs-z fits centroid/psf test

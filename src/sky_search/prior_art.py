@@ -179,6 +179,8 @@ def check_target(ra_deg: float, dec_deg: float, radius_arcsec: float = 10.0) -> 
             for key, cat, rad in [
                 ("vsx", "B/vsx/vsx", 6.0),
                 ("first_radio", "VIII/92/first14", 8.0),
+                ("nvss_radio", "VIII/65/nvss", 15.0),
+                ("catwise2020", "II/365/catwise", 4.0),
                 ("milliquas", "VII/294/catalog", 5.0),
                 ("erosita_erass1", "J/A+A/682/A34/erass1-m", 8.0),
             ]
@@ -186,7 +188,12 @@ def check_target(ra_deg: float, dec_deg: float, radius_arcsec: float = 10.0) -> 
 
         report["gaia_dr4"], report["allwise"] = f_gw.result()
         report["simbad"] = f_sim.result()
-        report["vizier"] = {k: fut.result() for k, fut in f_viz.items()}
+        viz = {k: fut.result() for k, fut in f_viz.items()}
+        if dec_deg < -10.5 and isinstance(viz.get("first_radio"), dict):
+            viz["first_radio"]["footprint_note"] = "outside_typical_first_footprint_dec_lt_-10.5"
+        if dec_deg < -40.0 and isinstance(viz.get("nvss_radio"), dict):
+            viz["nvss_radio"]["footprint_note"] = "outside_nvss_footprint_dec_lt_-40"
+        report["vizier"] = viz
         report["spherex_dr1_frames"] = f_spx.result()
         report["ztf"] = f_ztf.result()
 

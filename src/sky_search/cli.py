@@ -12,6 +12,7 @@ from typing import Sequence
 from .cutouts import download_cutouts, measure_ls_dr10_griz_centroids
 from .neowise import analyze_neowise
 from .prior_art import check_target
+from .scan import run_dusty_wd_scan
 from .spherex import extract_spherex_spectrum
 
 CONFIG_TEMPLATE = """run_id: {run_id}
@@ -90,6 +91,23 @@ def _cmd_neowise(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scan(args: argparse.Namespace) -> int:
+    rep = run_dusty_wd_scan(args.out, dmax_pc=args.dmax, min_abs_b=args.min_b)
+    print(f"Scan complete ({rep['preset']}): {rep['n_parent_trials']} parent WDs -> {rep['n_clean_matched']} clean AllWISE matches")
+    print(f"Model MAD: G-W1={rep['mad']['G_W1']} | G-W2={rep['mad']['G_W2']} | W1-W2={rep['mad']['W1_W2']}")
+    print(f"Gate 3 blind smoke recoveries: {[x['name'] for x in rep['gate3_smoke_recovered']]}")
+    print(f"Gate 4 negative-tail false alarms: {rep['negative_tail_false_alarms']} / {rep['n_clean_matched']}")
+    print(f"Survivors ({len(rep['survivors'])} total; {rep['empirical_annulus_1_2_arcsec_blends']} empirical 1-2\" bg blends):")
+    for i, r in enumerate(rep["survivors"][:15], 1):
+        print(
+            f"  {i:2d}. {r['wise_designation']} | Gaia {r['gaia_id']} | d={r['d_pc']:5.1f}pc | "
+            f"W1-W2={r['W1_W2']:+5.2f} | zW2={r['z_W2']:5.1f}s | sep={r['sep_arcsec']:.2f}\" | "
+            f"exp_bg={r['empirical_expected_bg_blends_in_sep']:.3f}"
+        )
+    print(f"\nFull report saved to {os.path.join(args.out, 'scan_report.json')}")
+    return 0
+
+
 def _cmd_spherex(args: argparse.Namespace) -> int:
     rep = extract_spherex_spectrum(
         args.ra,
@@ -101,12 +119,12 @@ def _cmd_spherex(args: argparse.Namespace) -> int:
     print(
         f"SPHEREx DR1/QR3 ({rep['extracted_frames']}/{rep['total_obscore_frames']} frames, 0 bytes FITS on disk):"
     )
-    print("Band |  Range (um) |  N | Raw Flux (mJy)   |  SNR")
-    print("-" * 52)
+    print("Band |  Range (um) |  N | Raw (mJy) | PSF-Corr (mJy)   |  SNR")
+    print("-" * 64)
     for b in rep["bands"]:
         print(
             f" {b['band']}  |  {b['wavelength_range_um']}  | {b['n_frames']:2d} | "
-            f"{b['raw_flux_mjy']:+7.4f} ± {b['err_mjy']:6.4f} | {b['snr']:+5.1f}"
+            f"{b['raw_flux_mjy']:+9.4f} | {b['ap_corr_flux_mjy']:+7.4f} ± {b['err_mjy']:6.4f} | {b['snr']:+5.1f}"
         )
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fp:
@@ -151,6 +169,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_neo.add_argument("--radius", type=float, default=3.6, help="Cone radius in arcsec (default: 3.6)")
     p_neo.add_argument("--out", help="Optional path to save JSON report")
     p_neo.set_defaults(func=_cmd_neowise)
+
+    p_scan = sub.add_parser("scan", help="Run end-to-end discovery scan (Gate 2-5 + Gate 3/4 + trials-factor)")
+    p_scan.add_argument("--preset", default="dusty-wds", choices=["dusty-wds"], help="Discovery scan preset")
+    p_scan.add_argument("--dmax", type=float, default=125.0, help="Max distance in pc (default: 125)")
+    p_scan.add_argument("--min-b", type=float, default=20.0, help="Min |galactic latitude| in deg (default: 20)")
+    p_scan.add_argument("--out", default="runs/scan_dusty_wds", help="Output directory for cached data & report")
+    p_scan.set_defaults(func=_cmd_scan)
 
     p_spx = sub.add_parser("spherex", help="Stream SPHEREx DR1/QR3 0.75-5.01 um spectrum in RAM (zero disk FITS)")
     p_spx.add_argument("ra", type=float, help="ICRS Right Ascension (degrees)")
