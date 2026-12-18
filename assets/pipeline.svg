@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="sky-search 7-gate archival astronomy discovery and vetting pipeline">
+  <defs>
+    <pattern id="dotgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#21262d" />
+    </pattern>
+
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#0a0e14" />
+    </linearGradient>
+
+    <linearGradient id="amber-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.7" />
+    </linearGradient>
+
+    <linearGradient id="green-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.7" />
+    </linearGradient>
+
+    <filter id="glow-amber" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+      .title { font-size: 26px; font-weight: 600; fill: #f0f6fc; letter-spacing: -0.5px; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #8b949e; }
+      .num { font-size: 11px; font-weight: 600; fill: #6e7681; letter-spacing: 0.6px; }
+      .num-amber { fill: #fbbf24; }
+      .num-green { fill: #34d399; }
+      .card-title { font-size: 15px; font-weight: 600; fill: #e6edf3; letter-spacing: -0.2px; }
+      .card-sub { font-size: 11.5px; font-weight: 400; fill: #8b949e; }
+      .badge-text { font-size: 13px; font-weight: 600; fill: #34d399; letter-spacing: -0.1px; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.25; rx: 12; }
+      .card-amber { fill: #18161a; stroke: url(#amber-stroke); stroke-width: 1.5; rx: 12; }
+      .card-green { fill: #111c19; stroke: url(#green-stroke); stroke-width: 1.5; rx: 12; }
+      .icon { fill: none; stroke: #9ca3af; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icon-amber { stroke: #fbbf24; }
+      .icon-green { stroke: #34d399; }
+      .wire { fill: none; stroke: #30363d; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-pulse {
+        fill: none;
+        stroke: #58a6ff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 18 220;
+        animation: flow 3.8s linear infinite;
+      }
+      .wire-pulse-2 {
+        fill: none;
+        stroke: #34d399;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 18 220;
+        animation: flow 3.8s linear infinite;
+        animation-delay: -1.9s;
+      }
+      .live-dot {
+        fill: #34d399;
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+      .live-ring {
+        fill: none;
+        stroke: #34d399;
+        stroke-width: 1.5;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse-ring 2s ease-out infinite;
+      }
+      @keyframes flow {
+        from { stroke-dashoffset: 238; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      @keyframes pulse-ring {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(2.4); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="500" rx="16" fill="url(#bg-grad)" />
+  <rect width="1120" height="500" rx="16" fill="url(#dotgrid)" />
+  <rect x="0.75" y="0.75" width="1118.5" height="498.5" rx="15.5" fill="none" stroke="#21262d" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="56" y="64" class="font title">sky-search</text>
+  <text x="56" y="88" class="font subtitle">7-gate archival astronomy discovery &amp; adversarial vetting pipeline</text>
+  <rect x="912" y="46" width="152" height="28" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <text x="988" y="64" text-anchor="middle" class="mono" font-size="11" fill="#8b949e">numpy-only · open data</text>
+
+  <!-- Connectors: Row 1 -->
+  <path class="wire" d="M 276 196 L 308 196" />
+  <path class="wire-pulse" d="M 276 196 L 308 196" />
+  <path class="wire" d="M 528 196 L 560 196" />
+  <path class="wire-pulse" d="M 528 196 L 560 196" />
+  <path class="wire" d="M 780 196 L 812 196" />
+  <path class="wire-pulse" d="M 780 196 L 812 196" />
+
+  <!-- Serpentine Connector: Row 1 -> Row 2 -->
+  <path class="wire" d="M 1032 196 L 1062 196 Q 1076 196 1076 210 L 1076 270 Q 1076 284 1062 284 L 58 284 Q 44 284 44 298 L 44 366 Q 44 380 58 380 L 76 380" />
+  <path class="wire-pulse" d="M 1032 196 L 1062 196 Q 1076 196 1076 210 L 1076 270 Q 1076 284 1062 284 L 58 284 Q 44 284 44 298 L 44 366 Q 44 380 58 380 L 76 380" />
+
+  <!-- Connectors: Row 2 -->
+  <path class="wire" d="M 296 380 L 328 380" />
+  <path class="wire-pulse-2" d="M 296 380 L 328 380" />
+  <path class="wire" d="M 548 380 L 580 380" />
+  <path class="wire-pulse-2" d="M 548 380 L 580 380" />
+  <path class="wire" d="M 800 380 L 844 380" />
+  <path class="wire-pulse-2" d="M 800 380 L 844 380" />
+
+  <!-- Arrowheads -->
+  <polygon points="308,196 301,192 301,200" fill="#484f58" />
+  <polygon points="560,196 553,192 553,200" fill="#484f58" />
+  <polygon points="812,196 805,192 805,200" fill="#484f58" />
+  <polygon points="76,380 69,376 69,384" fill="#484f58" />
+  <polygon points="328,380 321,376 321,384" fill="#484f58" />
+  <polygon points="580,380 573,376 573,384" fill="#484f58" />
+  <polygon points="844,380 837,376 837,384" fill="#34d399" />
+
+  <!-- Gate 01 -->
+  <g transform="translate(56, 136)">
+    <rect class="card" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon">
+      <rect x="3" y="10" width="14" height="10" rx="2" />
+      <path d="M6 10 V7 a4 4 0 0 1 8 0 v3" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num">01</text>
+    <text x="20" y="72" class="font card-title">lock config</text>
+    <text x="20" y="94" class="font card-sub">pre-register cuts &amp; hypothesis</text>
+  </g>
+
+  <!-- Gate 02 -->
+  <g transform="translate(308, 136)">
+    <rect class="card" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon">
+      <ellipse cx="10" cy="5" rx="7" ry="3" />
+      <path d="M3 5 v10 c0 1.7 3.1 3 7 3 s7-1.3 7-3 V5" />
+      <path d="M3 10 c0 1.7 3.1 3 7 3 s7-1.3 7-3" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num">02</text>
+    <text x="20" y="72" class="font card-title">archive hygiene</text>
+    <text x="20" y="94" class="font card-sub">gaia dr4 · allwise · epoch prop</text>
+  </g>
+
+  <!-- Gate 03 -->
+  <g transform="translate(560, 136)">
+    <rect class="card" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon">
+      <circle cx="10" cy="10" r="7" />
+      <circle cx="10" cy="10" r="2.5" />
+      <path d="M10 1 v3 M10 16 v3 M1 10 h3 M16 10 h3" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num">03</text>
+    <text x="20" y="72" class="font card-title">smoke test</text>
+    <text x="20" y="94" class="font card-sub">blindly recover known objects</text>
+  </g>
+
+  <!-- Gate 04 -->
+  <g transform="translate(812, 136)">
+    <rect class="card" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon">
+      <path d="M3 17 V3 M3 17 H18" />
+      <circle cx="7" cy="13" r="1.2" fill="#9ca3af" />
+      <circle cx="11" cy="10" r="1.2" fill="#9ca3af" />
+      <circle cx="14" cy="7" r="1.2" fill="#9ca3af" />
+      <circle cx="16" cy="5" r="1.2" fill="#9ca3af" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num">04</text>
+    <text x="20" y="72" class="font card-title">injections</text>
+    <text x="20" y="94" class="font card-sub">completeness + empirical far</text>
+  </g>
+
+  <!-- Gate 05 -->
+  <g transform="translate(76, 320)">
+    <rect class="card" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon">
+      <path d="M3 7 V3 H7 M13 3 H17 V7 M17 13 V17 H13 M7 17 H3 V13" />
+      <circle cx="10" cy="10" r="2.2" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num">05</text>
+    <text x="20" y="72" class="font card-title">scan &amp; cutouts</text>
+    <text x="20" y="94" class="font card-sub">residuals · ls dr10 · spherex</text>
+  </g>
+
+  <!-- Gate 06 (Adversarial Skeptic - Amber Accent) -->
+  <g transform="translate(328, 320)">
+    <rect class="card-amber" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon icon-amber">
+      <path d="M10 2 L17 5 V10 c0 4.5-3 7.5-7 9 c-4-1.5-7-4.5-7-9 V5 Z" />
+      <path d="M10 7 v4" />
+      <circle cx="10" cy="14" r="0.6" fill="#fbbf24" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num num-amber">06</text>
+    <text x="20" y="72" class="font card-title">fresh skeptic</text>
+    <text x="20" y="94" class="font card-sub">zero-context kill test</text>
+  </g>
+
+  <!-- Gate 07 (Skydex Output - Emerald Accent) -->
+  <g transform="translate(580, 320)">
+    <rect class="card-green" width="220" height="120" />
+    <g transform="translate(20, 20)" class="icon icon-green">
+      <path d="M10 2 L17 6 V14 L10 18 L3 14 V6 Z" />
+      <path d="M3 6 L10 10 L17 6 M10 10 V18" />
+    </g>
+    <text x="184" y="34" text-anchor="end" class="mono num num-green">07</text>
+    <text x="20" y="72" class="font card-title">skydex output</text>
+    <text x="20" y="94" class="font card-sub">bundle.json · honest caveats</text>
+  </g>
+
+  <!-- Live Output Pill -->
+  <g transform="translate(848, 356)">
+    <rect width="184" height="48" rx="24" fill="#111c19" stroke="#34d399" stroke-width="1.4" />
+    <circle cx="28" cy="24" r="5" class="live-ring" />
+    <circle cx="28" cy="24" r="4.5" class="live-dot" />
+    <text x="46" y="29" class="font badge-text">live on skydex</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 archival astronomy discovery and vetting toolkit for humans and ai agents.
 
-![sky-search 7-gate pipeline](./assets/pipeline.jpg)
+![sky-search 7-gate pipeline](./assets/pipeline.svg)
 
 public sky archives (gaia dr4, spherex dr1, allwise, neowise-r, ztf, tess, legacy survey dr10, pan-starrs, decam, rubin) are free. `sky-search` gives you a `numpy`-only python cli, a 7-gate vetting protocol, and a drop-in ai agent skill (claude code, codex, cursor, gemini cli, antigravity).
 
