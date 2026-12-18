@@ -86,6 +86,10 @@ Follow these gates in order. **Do not skip Gate 3 or Gate 4 before running Gate 
 
 ### Gate 7 — Reproducible Packaging & Skydex Output
 * Package surviving candidates, candidate batches, independent audits of existing findings, or calibrated null results using [skydex-submission.md](./references/skydex-submission.md).
+* Match top-tier Skydex schema standards (zero `ADVISORY` in `scripts/check_finding.py --offline`):
+  * Include structured `reproduce:` (`repo`, `command`, `files: [{path, label}]`, `data_inputs`) backed by a frozen `bundle.json` and a stdlib-only offline `reproduce.py`.
+  * Include structured `known_check:` (`date`, `sources` including SIMBAD, Gaia DR3/DR4, VSX, eROSITA/NVSS, Skydex dedup, and Zenodo, `result`) and 1–4 `uat:` concepts.
+  * For Gaia DR4 astrometric binaries, always report the **5-parameter `RUWE`/`gof` → 12-parameter `TUWE`/`gof` collapse** and apply the official DPAC **`tentative_parallax_bias`** (`plx_corr = plx_raw - bias`) when reconciling raw `f(M)` with `nss_masses`.
 * Before publishing, verify:
   * Code, configs, and query manifests reproduce every plot and number.
   * Caveats explicitly state **what has and has not been ruled out**.
