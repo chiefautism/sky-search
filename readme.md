@@ -8,11 +8,11 @@ archival astronomy discovery and vetting toolkit for humans and ai agents. new h
 
 ## live discoveries
 
-| candidate | skydex | summary | status |
-|---|---|---|---|
-| `WISEA J044018.26-074457.4` | [wdj044018-dusty-wd](https://skydex.org/wdj044018-dusty-wd) | 119.7 pc white dwarf, `14.7σ` w2 excess, `0.011"` 10-yr neowise-r alignment, 1,242 flat ztf epochs, 60-frame spherex dr1 trough and `+4.7σ` thermal rise | `needs_followup` |
-| `Gaia DR4 312367065858785024` | [gaia-dr4-312367065858785024](https://skydex.org/gaia-dr4-312367065858785024) | 1,611 pc g-type star in a 1,173-day orbit around a `1.86 m_sun` dark companion, `tuwe 0.925`, 3,757 flat ztf epochs | `needs_followup` |
-| `WISEA J131338.96-193804.5` | [tic-203332157-mid-ir-excess](https://skydex.org/tic-203332157-mid-ir-excess) | 106.5 pc old k6v dwarf, `50.7σ` w3 and `21.7σ` w4 excess, `<0.32"` centroids, 10.44 yr flat neowise-r | `needs_followup` |
+| object | what | status |
+|---|---|---|
+| [wdj044018-dusty-wd](https://skydex.org/wdj044018-dusty-wd) | dusty white dwarf with spherex mid-ir rise | `candidate` |
+| [gaia-dr4-312367065858785024](https://skydex.org/gaia-dr4-312367065858785024) | 1.86 m_sun dark companion in gaia dr4 | `candidate` |
+| [tic-203332157-mid-ir-excess](https://skydex.org/tic-203332157-mid-ir-excess) | old k6v star with 228 k mid-ir excess | `candidate` |
 
 ## target tier list
 
