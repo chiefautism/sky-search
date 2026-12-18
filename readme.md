@@ -19,12 +19,13 @@ see [`examples/`](./examples/) for copy-paste reproduction commands for both dis
 
 ---
 
-## what to hunt: SSS → F tier list (2026 public archives)
+## what to hunt: LEGENDARY & SSS → F tier list (2026 public archives)
 
 ranked by **real scientific upside × actual discoverability on a laptop + AI agent** in current public releases (Gaia DR4, SPHEREx DR1, Euclid DR1, Roman WFI, Rubin, TESS, ZTF, WISE/NEOWISE):
 
 | tier | target class | best archives | why it's here | main false-positive trap |
 |---|---|---|---|---|
+| **LEGENDARY** | Dyson swarms / partial Dyson spheres (waste-heat technosignatures) | Gaia DR4 × AllWISE × NEOWISE-R × SPHEREx DR1 × radio (`FIRST`/`VLASS`/`LoTSS`) | civilization-scale payoff grounded in thermodynamics (`100–700 K` mid-IR waste heat); win-win bycatch finds real extreme debris disks, dusty WDs, and calibrated Kardashev-II upper limits | `<1"` background Hot DOGs (`z ~ 0.9`) & dusty starbursts (`z ~ 0.4`) hiding inside the 6"–12" WISE beam (confirmed by 2026 JWST/MIRI follow-up of Project Hephaistos D & E) |
 | **SSS** | dormant black holes & neutron stars (`M2 > 1.4 M_sun` dark companions) | Gaia DR4 (`nss_two_body_orbit`), ZTF, TESS, LS DR10 | brand-new 5.5-yr Gaia DR4 astrometry; instant high-impact follow-up | Gaia scan-law period aliases (`91d/182d/365d`) & unresolved triple stars |
 | **SSS** | distant TNOs, dwarf planets & interstellar visitors | Rubin, DECam, Roman WFI, Pan-STARRS | GPU shift-and-stack (`KBMOD` / `THOR`) still finds world-class solar system bodies | cosmic rays, diffraction spikes, stationary starlight residuals |
 | **SS** | extreme dusty white dwarfs (planetary debris disks) | Gaia DR4 × AllWISE × NEOWISE-R × SPHEREx DR1 | clean photosphere makes residual regression lethal; SPHEREx DR1 breaks optical/IR degeneracy | optically dark Type-2 AGN / DOGs aligned within `<0.3"` |
